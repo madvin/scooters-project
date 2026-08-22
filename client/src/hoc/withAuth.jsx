@@ -1,10 +1,12 @@
 import useAuth from '../hooks/useAuth';
 
-export default function withAuth(Component) {
+export default function withAuth(WrappedComponent) {
   const WrapperComponent = (props) => {
     const authContext = useAuth();
+    void WrappedComponent;
 
-    return <Component {...props} auth={authContext} />
-  }
+    return <WrappedComponent {...props} auth={authContext} />;
+  };
+
   return WrapperComponent;
 }

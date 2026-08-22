@@ -1,21 +1,8 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
-
 export default function Footer() {
   return (
-    <Box
-      component="footer"
-      sx={{
-        bgcolor: 'primary.main',
-        color: 'white',
-        py: 3,
-        textAlign: 'center',
-        mt: 'auto',
-      }}
-    >
-      <Typography variant="body1">
-        © {new Date().getFullYear()} Scooters. All rights reserved.
-      </Typography>
-    </Box>
+    <footer className="mt-auto bg-sky-700 py-5 text-center text-white">
+      <p className="text-sm">© {new Date().getFullYear()} Scooters. All rights reserved.</p>
+    </footer>
   );
 }

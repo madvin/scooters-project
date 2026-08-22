@@ -1,21 +1,10 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
-import {
-  Box,
-  Typography,
-  Button,
-  Card,
-  CardContent,
-  CardMedia,
-  Stack,
-} from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import { toast } from "react-toastify";
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
-import { useDeleteScooter, useScooter } from "../../api/scooterApi";
-import useAuth from "../../hooks/useAuth";
+import { useDeleteScooter, useScooter } from '../../api/scooterApi';
+import useAuth from '../../hooks/useAuth';
 
 export default function ScooterDetails() {
-  const theme = useTheme();
   const navigate = useNavigate();
   const { userId } = useAuth();
   const { scooterId } = useParams();
@@ -25,89 +14,55 @@ export default function ScooterDetails() {
   const isOwner = userId === scooter?._ownerId;
 
   const scooterDeleteClickHandler = async () => {
-    const hasConfirm = confirm(
-      `Are you sure you want to delete ${scooter.title}?`
-    );
+    const hasConfirm = confirm(`Are you sure you want to delete ${scooter.title}?`);
     if (!hasConfirm) return;
 
     try {
       await deleteScooter(scooterId);
-      toast.success("Scooter deleted successfully!");
-      navigate("/market");
+      toast.success('Scooter deleted successfully!');
+      navigate('/market');
     } catch (err) {
-      toast.error(err.message || "Failed to delete scooter.");
+      toast.error(err.message || 'Failed to delete scooter.');
     }
   };
 
-  if (!scooter) return null; // Or a loading spinner
+  if (!scooter) return null;
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        backgroundColor: theme.palette.background.default,
-        color: theme.palette.text.primary,
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        p: 4,
-      }}
-    >
-      <Card sx={{ maxWidth: 600, width: "100%", p: 2 }}>
-        <CardMedia
-          component="img"
-          image={scooter.imageUrl}
+    <section className="flex min-h-[calc(100vh-180px)] items-center justify-center bg-slate-100 px-4 py-10">
+      <article className="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <img
+          src={scooter.imageUrl}
           alt={scooter.title}
-          sx={{
-            height: 300,
-            width: "100%",
-            objectFit: "contain",
-            backgroundColor: "#f5f5f5",
-            borderRadius: 2,
-          }}
+          className="h-[300px] w-full object-contain bg-slate-50"
         />
 
-        <CardContent>
-          <Typography variant="h5" gutterBottom>
-            {scooter.title}
-          </Typography>
-          <Typography variant="body1" gutterBottom>
-            <strong>Brand:</strong> {scooter.brand}
-          </Typography>
-          <Typography variant="body1" gutterBottom>
-            <strong>Model:</strong> {scooter.model}
-          </Typography>
-          <Typography variant="body1" gutterBottom>
-            <strong>Price:</strong> {scooter.price} BGN
-          </Typography>
-          <Typography variant="body2" sx={{ mt: 2 }}>
-            {scooter.description}
-          </Typography>
+        <div className="p-6">
+          <h1 className="mb-4 text-3xl font-bold text-slate-900">{scooter.title}</h1>
+          <p className="mb-2 text-lg text-slate-700"><strong>Brand:</strong> {scooter.brand}</p>
+          <p className="mb-2 text-lg text-slate-700"><strong>Model:</strong> {scooter.model}</p>
+          <p className="mb-4 text-lg text-slate-700"><strong>Price:</strong> {scooter.price} BGN</p>
+          <p className="text-base leading-7 text-slate-600">{scooter.description}</p>
 
           {isOwner && (
-            <Stack
-              direction="row"
-              spacing={2}
-              sx={{ mt: 4, justifyContent: "center" }}
-            >
-              <Button
-                variant="outlined"
-                component={Link}
+            <div className="mt-6 flex justify-center gap-3">
+              <Link
                 to={`/market/${scooterId}/edit`}
+                className="rounded-lg border border-sky-600 bg-white px-5 py-2.5 font-semibold text-sky-700 transition hover:bg-sky-50"
               >
                 Edit
-              </Button>
-              <Button
-                variant="contained"
-                color="error"
+              </Link>
+              <button
+                type="button"
                 onClick={scooterDeleteClickHandler}
+                className="rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white transition hover:bg-red-700"
               >
                 Delete
-              </Button>
-            </Stack>
+              </button>
+            </div>
           )}
-        </CardContent>
-      </Card>
-    </Box>
+        </div>
+      </article>
+    </section>
   );
 }
