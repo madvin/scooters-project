@@ -1,51 +1,21 @@
 import { Link } from 'react-router-dom';
-import { Box, Typography, Button } from '@mui/material';
 
-export default function ScooterItem({ _id, brand, model, imageUrl, price, theme }) {
+export default function ScooterItem({ _id, brand, model, imageUrl, price }) {
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        backgroundColor: theme.palette.background.paper,
-        color: theme.palette.text.primary,
-        boxShadow: 3,
-        borderRadius: 2,
-        p: 2,
-        width: 250,
-        height: 400,
-        justifyContent: 'space-between',
-        m: 1,
-      }}
-    >
-      <Typography variant="h6" textAlign="center">
-        {brand} {model}
-      </Typography>
-      <Box
-        component="img"
-        sx={{
-          width: '100%',
-          height: 180,
-          objectFit: 'contain',
-          mb: 2,
-          borderRadius: 1,
-          backgroundColor: '#f5f5f5',
-        }}
+    <article className="m-1 flex h-[400px] w-[250px] flex-col items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md">
+      <h2 className="text-center text-xl font-semibold text-slate-800">{brand} {model}</h2>
+      <img
         src={imageUrl}
         alt={`${brand} ${model}`}
+        className="mb-2 h-44 w-full rounded-xl border border-slate-100 bg-slate-50 object-contain"
       />
-      <Typography variant="body1" gutterBottom>
-        Price: {price} BGN
-      </Typography>
-      <Button
-        component={Link}
+      <p className="mb-3 text-base font-medium text-slate-700">Price: {price} BGN</p>
+      <Link
         to={`/market/${_id}/details`}
-        variant="contained"
-        fullWidth
+        className="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-sky-700"
       >
         Details
-      </Button>
-    </Box>
+      </Link>
+    </article>
   );
 }

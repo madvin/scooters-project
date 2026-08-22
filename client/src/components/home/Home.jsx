@@ -1,110 +1,45 @@
-import { Box, Typography, Button } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLatestScooters } from '../../api/scooterApi';
 
 export default function Home() {
-  const theme = useTheme();
   const { latestScooters } = useLatestScooters();
 
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        minHeight: 'calc(100vh - 200px)',
-        backgroundColor: theme.palette.background.default,
-        color: theme.palette.text.primary,
-        textAlign: 'center',
-        padding: 3,
-      }}
-    >
-      <Typography variant="h2" gutterBottom>
-        Latest Scooters
-      </Typography>
+    <section className="flex min-h-[calc(100vh-180px)] flex-col items-center bg-slate-100 px-4 py-10 text-center text-slate-900">
+      <h1 className="mb-8 text-4xl font-bold tracking-tight md:text-5xl">Latest Scooters</h1>
 
       {latestScooters.length === 0 ? (
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flex: 1,
-            width: '100%',
-          }}
-        >
-          <Typography 
-            variant="h5" 
-            color="text.secondary"
-            sx={{
-              maxWidth: '600px',
-              padding: 3,
-              borderRadius: 2,
-              backgroundColor: 'rgba(0,0,0,0.03)',
-            }}
-          >
+        <div className="flex w-full flex-1 items-center justify-center">
+          <div className="max-w-xl rounded-2xl border border-slate-200 bg-slate-50 p-6 text-lg text-slate-600 shadow-sm">
             No scooters have been added yet. Check back soon!
-          </Typography>
-        </Box>
+          </div>
+        </div>
       ) : (
-        <Box
-          sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: 3,
-            mt: 2,
-            width: '100%',
-          }}
-        >
+        <div className="mt-4 flex w-full flex-wrap justify-center gap-6">
           {latestScooters.map((scooter) => (
-            <Box
+            <article
               key={scooter._id}
-              sx={{
-                width: '100%',
-                maxWidth: 280,
-                backgroundColor: theme.palette.background.paper,
-                boxShadow: 3,
-                borderRadius: 2,
-                p: 2,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-              }}
+              className="flex w-full max-w-[280px] flex-col items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md"
             >
-              <Box
-                component="img"
+              <img
                 src={scooter.imageUrl}
                 alt={scooter.model}
-                sx={{
-                  width: '100%',
-                  height: 180,
-                  objectFit: 'contain',
-                  borderRadius: 1,
-                  backgroundColor: '#f5f5f5',
-                  mb: 2,
-                }}
+                className="mb-4 h-44 w-full rounded-xl border border-slate-100 bg-slate-50 object-contain"
               />
-              <Typography variant="h6" gutterBottom>
-                {scooter.model}
-              </Typography>
-              <Button
-                component={Link}
+              <h2 className="mb-4 text-xl font-semibold text-slate-800">{scooter.model}</h2>
+              <Link
                 to={`/market/${scooter._id}/details`}
-                variant="contained"
-                fullWidth
+                className="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700"
               >
                 Details
-              </Button>
-            </Box>
+              </Link>
+            </article>
           ))}
-        </Box>
+        </div>
       )}
 
-      <Typography variant="h5" sx={{ marginTop: 6 }}>
-        Your one-stop solution for all your needs.
-      </Typography>
-    </Box>
+      <p className="mt-10 text-2xl font-medium text-slate-700">Your one-stop solution for all your needs.</p>
+    </section>
   );
 }

@@ -1,29 +1,10 @@
-import React from "react";
-import { Box, Typography } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-
 const Contact = () => {
-    const theme = useTheme();
-    
-    return (
-        <Box
-        sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            height: "100vh",
-            backgroundColor: theme.palette.background.default,
-            color: theme.palette.text.primary,
-        }}
-        >
-        <Typography variant="h4" gutterBottom>
-            Contact Us
-        </Typography>
-        <Typography variant="body1">
-            If you have any questions, feel free to reach out!
-        </Typography>
-        </Box>
-    );
-    }
+  return (
+    <section className="flex min-h-[calc(100vh-180px)] flex-col items-center justify-center bg-slate-100 px-4 text-center text-slate-900">
+      <h1 className="mb-4 text-4xl font-bold">Contact Us</h1>
+      <p className="text-lg text-slate-600">If you have any questions, feel free to reach out!</p>
+    </section>
+  );
+};
+
 export default Contact;
